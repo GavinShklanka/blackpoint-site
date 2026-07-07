@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Point Analytics</title>
+<meta name="description" content="Analytics and AI systems built to hold up under scrutiny. A governance-first consultancy based in Nova Scotia.">
+<style>
+  :root {
+    --accent: #C9A227;          /* DECIDED: gold. One-line swap if card asset differs. */
+    --navy-deep: #081420;
+    --navy: #0D1F30;
+    --slate: #33475B;
+    --text: #E8EDF2;
+    --text-dim: #A9B7C4;
+    --white: #FFFFFF;
+    --max-w: 1080px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  /* Skip link: hidden until focused */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    z-index: 200;
+    background: var(--accent);
+    color: var(--navy-deep);
+    padding: 0.7rem 1.2rem;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 0; top: 0; }
+
+  /* Visible focus for all interactive elements */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--navy-deep);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: rgba(8, 20, 32, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201, 162, 39, 0.18);
+  }
+  .nav-logo {
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links a {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    margin-left: 2rem;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus { color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    background:
+      linear-gradient(rgba(8, 20, 32, 0.72), rgba(8, 20, 32, 0.88)),
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=70')
+      center / cover no-repeat;
+    /* Placeholder ocean/coastline photo. G swaps later. */
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .hero .rule {
+    width: 72px;
+    height: 2px;
+    background: var(--accent);
+    margin: 1.6rem auto;
+  }
+  .hero .positioning {
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    color: var(--text);
+    max-width: 560px;
+  }
+  .hero .subline {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 1rem;
+  }
+  .hero .cta {
+    display: inline-block;
+    margin-top: 2.6rem;
+    padding: 0.9rem 2.4rem;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy-deep);
+    background: var(--accent);
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .hero .cta:hover, .hero .cta:focus { background: #DDB93F; transform: translateY(-1px); }
+
+  /* ---------- Trust pillars ---------- */
+  .pillars {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2.6rem;
+  }
+  .pillar {
+    background: var(--navy);
+    border: 1px solid rgba(201, 162, 39, 0.18);
+    border-top: 3px solid var(--accent);
+    padding: 2rem 1.8rem;
+  }
+  .pillar h3 {
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-size: 1.05rem;
+    margin-bottom: 0.9rem;
+  }
+  .pillar p { color: var(--text-dim); }
+  @media (max-width: 780px) {
+    .pillar-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- About ---------- */
+  .about {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    border-top: 1px solid rgba(201, 162, 39, 0.12);
+  }
+  .about .about-body {
+    max-width: 680px;
+    display: grid;
+    gap: 1.2rem;
+    color: var(--text);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+    border-top: 1px solid rgba(201, 162, 39, 0.12);
+  }
+  .contact .contact-line { max-width: 560px; margin-bottom: 2rem; }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+  }
+  .contact-links a {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201, 162, 39, 0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .contact-links a:hover, .contact-links a:focus { color: #DDB93F; border-color: var(--accent); }
+
+  footer {
+    text-align: center;
+    padding: 2.4rem 2rem;
+    border-top: 1px solid rgba(201, 162, 39, 0.12);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ---------- Services selector ---------- */
+  .services {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    border-top: 1px solid rgba(201, 162, 39, 0.12);
+  }
+  .section-heading {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .section-rule {
+    width: 56px;
+    height: 2px;
+    background: var(--accent);
+    margin: 1.2rem 0 1.4rem;
+  }
+  .section-intro {
+    color: var(--text-dim);
+    max-width: 560px;
+    margin-bottom: 2.6rem;
+  }
+  .svc-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .svc-tab {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1rem;
+    text-align: left;
+    color: var(--text);
+    background: var(--navy);
+    border: 1px solid rgba(201, 162, 39, 0.18);
+    padding: 1.4rem 1.2rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .svc-tab:hover, .svc-tab:focus-visible {
+    border-color: var(--accent);
+  }
+  .svc-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .svc-tab[aria-selected="true"] {
+    background: var(--slate);
+    border-color: var(--accent);
+    border-bottom: 3px solid var(--accent);
+  }
+  .svc-tab .svc-num {
+    display: block;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .svc-panel {
+    background: var(--navy);
+    border: 1px solid rgba(201, 162, 39, 0.18);
+    border-top: none;
+    padding: 2.2rem;
+    margin-top: 1rem;
+  }
+  .svc-panel[hidden] { display: none; }
+  .svc-panel h3 {
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+  .svc-panel dl { display: grid; gap: 1rem; }
+  .svc-panel dt {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  .svc-panel dd { color: var(--text); margin: 0; }
+
+  @media (max-width: 780px) {
+    .svc-tabs { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .svc-tabs { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Wave overlay ----------
+     Hidden by default. JS enables it ONLY when safe to run.
+     If JS fails or reduced-motion is set, the site is simply visible. */
+  #wave-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+  }
+  #wave-overlay.active { display: block; }
+  #wave-overlay.fade { transition: opacity 0.6s ease; opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #wave-overlay { display: none !important; }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* ---------- Responsive: small screens ---------- */
+  @media (max-width: 640px) {
+    nav { flex-direction: column; gap: 0.6rem; padding: 0.9rem 1.2rem; }
+    .nav-links a { margin-left: 0; margin-right: 1.4rem; }
+    .nav-links a:last-child { margin-right: 0; }
+    .hero { padding: 8rem 1.4rem 4rem; }
+    .pillars, .services, .about, .contact { padding-left: 1.4rem; padding-right: 1.4rem; padding-top: 4rem; padding-bottom: 4rem; }
+    .svc-panel { padding: 1.4rem; }
+    .contact-links { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#top">Skip to content</a>
+
+<nav aria-label="Main">
+  <a class="nav-logo" href="#top">Black Point <span>Analytics</span></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <h1>Black Point Analytics</h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="positioning">Analytics and AI systems built to hold up under scrutiny.</p>
+  <p class="subline">A governance-first consultancy based in Nova Scotia</p>
+  <a class="cta" href="#contact">Start a conversation</a>
+</header>
+
+<main>
+<section class="pillars" id="pillars">
+  <h2 class="section-heading">Three commitments</h2>
+  <div class="section-rule" aria-hidden="true"></div>
+  <p class="section-intro">Stated plainly.</p>
+  <div class="pillar-grid">
+    <div class="pillar">
+      <h3>Smart</h3>
+      <p>Rigorous analytics and AI systems, built to hold up under scrutiny. Methods you can inspect, results you can defend.</p>
+    </div>
+    <div class="pillar">
+      <h3>Trusted</h3>
+      <p>Governance first. Every model documented, every claim sourced, and no vendor loyalties shaping the advice.</p>
+    </div>
+    <div class="pillar">
+      <h3>Private</h3>
+      <p>Your data is handled with discipline. Privacy and data residency are defaults here, not add-ons.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="section-heading">What we do</h2>
+  <div class="section-rule" aria-hidden="true"></div>
+  <p class="section-intro">Four service lines. Select one to see what it is, what you get, and who it is for.</p>
+
+  <div class="svc-tabs" role="tablist" aria-label="Service lines">
+    <button class="svc-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">
+      <span class="svc-num">01</span>AI Governance and Model Documentation
+    </button>
+    <button class="svc-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">
+      <span class="svc-num">02</span>Analytics and Decision Support
+    </button>
+    <button class="svc-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">
+      <span class="svc-num">03</span>Governed Prototype and Product Build
+    </button>
+    <button class="svc-tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">
+      <span class="svc-num">04</span>Advisory
+    </button>
+  </div>
+
+  <div class="svc-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+    <h3>AI Governance and Model Documentation</h3>
+    <dl>
+      <div><dt>What it is</dt><dd>We document your AI systems so they can survive an audit, a procurement review, or a hard question from your board.</dd></div>
+      <div><dt>What you get</dt><dd>Model cards, vendor-neutral assessments, confidence calibration, and audit-ready documentation.</dd></div>
+      <div><dt>Who it is for</dt><dd>Organizations deploying AI in regulated or high-trust settings that need their systems explainable and defensible.</dd></div>
+    </dl>
+  </div>
+
+  <div class="svc-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+    <h3>Analytics and Decision Support</h3>
+    <dl>
+      <div><dt>What it is</dt><dd>Simulation, optimization, and forecasting aimed at the decisions you actually make, not dashboards for their own sake.</dd></div>
+      <div><dt>What you get</dt><dd>Working models with documented assumptions, tested against your data, delivered with plain-English interpretation.</dd></div>
+      <div><dt>Who it is for</dt><dd>Operators and managers who need numbers they can act on and explain.</dd></div>
+    </dl>
+  </div>
+
+  <div class="svc-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+    <h3>Governed Prototype and Product Build</h3>
+    <dl>
+      <div><dt>What it is</dt><dd>Working AI prototypes with governance built in from the first commit, not bolted on before launch.</dd></div>
+      <div><dt>What you get</dt><dd>A deployable prototype plus its documentation trail: data lineage, model records, and testing evidence.</dd></div>
+      <div><dt>Who it is for</dt><dd>Teams that want to move fast on AI without creating a compliance problem they discover later.</dd></div>
+    </dl>
+  </div>
+
+  <div class="svc-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden>
+    <h3>Advisory</h3>
+    <dl>
+      <div><dt>What it is</dt><dd>Strategy for adopting AI in environments where trust, privacy, and accountability are non-negotiable.</dd></div>
+      <div><dt>What you get</dt><dd>A governed adoption plan: what to build, what to buy, what to avoid, and the controls each choice requires.</dd></div>
+      <div><dt>Who it is for</dt><dd>Leadership in regulated and high-trust sectors weighing where AI belongs in their operation.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="services" id="work" style="padding-top: 0;">
+  <h2 class="section-heading">Selected work</h2>
+  <div class="section-rule" aria-hidden="true"></div>
+  <p class="section-intro">A sample of models built in the BlackPoint Labs practice.</p>
+  <div class="pillar-grid">
+    <div class="pillar">
+      <h3>Vehicle Collision Model</h3>
+      <p>A predictive model of vehicle collision risk, built and validated on real collision data to support safety-focused decisions.</p>
+    </div>
+    <div class="pillar">
+      <h3>Cape Breton Model</h3>
+      <p>A regional analytics model for Cape Breton, developed in BlackPoint Labs.</p>
+    </div>
+    <div class="pillar">
+      <h3>Vela Space Analytics</h3>
+      <p>An analytics build under the Vela Space Analytics banner.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-heading">About the firm</h2>
+  <div class="section-rule" aria-hidden="true"></div>
+  <div class="about-body">
+    <p>Black Point Analytics Ltd. is a Nova Scotia incorporated consultancy founded by Gavin Shklanka.</p>
+    <p>The practice sits on a bridge: technical enough to build the systems, business-literate enough to explain what they mean and where they break. Every engagement is governance first, meaning documentation, sourced claims, and vendor neutrality are part of the work, not an upsell.</p>
+    <p>The instinct behind that is research, not marketing. Gavin's background runs through empirical design research and a dual major in psychology and business, so the questions come first: what does the evidence say, where would this fail, and who is accountable when it does. That analytical discipline is what the firm applies to AI.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-heading">Contact</h2>
+  <div class="section-rule" aria-hidden="true"></div>
+  <p class="contact-line">If your organization needs analytics or AI it can stand behind, start a conversation.</p>
+  <div class="contact-links">
+    <a href="mailto:gavin@blackpointanalytics.ca">gavin@blackpointanalytics.ca</a>
+    <a href="https://linkedin.com/in/gavinshklanka07" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/GavinShklanka" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer>Black Point Analytics Ltd. · Nova Scotia, Canada · © 2026</footer>
+
+<canvas id="wave-overlay" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  'use strict';
+  /* Decoupling contract:
+     1. Page content above renders unconditionally; nothing below gates it.
+     2. Overlay activates only inside this try block.
+     3. Reduced motion => never activates.
+     4. Hard kill switch removes overlay at 4s no matter what. */
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var canvas = document.getElementById('wave-overlay');
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var W, H, dpr;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    canvas.classList.add('active');
+
+    var DURATION = 2600;                 /* ms total */
+    var start = null;
+    var killed = false;
+
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    /* Water level (fraction of screen covered from bottom):
+       0 to 0.35s swell up to full cover, hold and crash to 1.15s,
+       then recede down and off by DURATION. */
+    function level(t) {
+      var swellEnd = 0.35, holdEnd = 0.44;
+      if (t < swellEnd) return ease(t / swellEnd);
+      if (t < holdEnd) return 1;
+      return 1 - ease((t - holdEnd) / (1 - holdEnd));
+    }
+
+    function surfaceY(x, t, base) {
+      var choppy = 1 - Math.abs(2 * t - 1) * 0.4;
+      return base
+        + Math.sin(x * 0.008 + t * 14) * 18 * choppy
+        + Math.sin(x * 0.02 - t * 22) * 9 * choppy
+        + Math.sin(x * 0.045 + t * 30) * 4 * choppy;
+    }
+
+    function draw(now) {
+      if (killed) return;
+      if (start === null) start = now;
+      var t = Math.min((now - start) / DURATION, 1);
+
+      ctx.clearRect(0, 0, W, H);
+      var lv = level(t);
+      var waterTop = H * (1 - lv * 1.15);   /* overshoot so full cover is truly full */
+
+      /* Three water layers, back to front */
+      var layers = [
+        { off: -26, a: 'rgba(13, 31, 48, 0.92)', b: 'rgba(8, 20, 32, 0.96)' },
+        { off: -10, a: 'rgba(24, 52, 77, 0.94)', b: 'rgba(10, 25, 40, 0.97)' },
+        { off: 6,   a: 'rgba(38, 74, 105, 0.96)', b: 'rgba(13, 31, 48, 1)' }
+      ];
+      for (var L = 0; L < layers.length; L++) {
+        var lay = layers[L];
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (var x = 0; x <= W; x += 8) {
+          ctx.lineTo(x, surfaceY(x + L * 120, t, waterTop + lay.off));
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        var g = ctx.createLinearGradient(0, waterTop, 0, H);
+        g.addColorStop(0, lay.a);
+        g.addColorStop(1, lay.b);
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+
+      /* Foam line on the front surface */
+      ctx.beginPath();
+      for (var fx = 0; fx <= W; fx += 8) {
+        var fy = surfaceY(fx + 240, t, waterTop + 6);
+        if (fx === 0) ctx.moveTo(fx, fy); else ctx.lineTo(fx, fy);
+      }
+      ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.5 * (1 - Math.abs(2 * t - 1))) + ')';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      if (t < 1) {
+        requestAnimationFrame(draw);
+      } else {
+        finish();
+      }
+    }
+
+    function finish() {
+      if (killed) return;
+      killed = true;
+      canvas.classList.add('fade');
+      setTimeout(function () {
+        canvas.classList.remove('active');
+        canvas.remove();
+      }, 650);
+    }
+
+    /* Hard kill switch: overlay cannot outlive 4s under any failure mode */
+    setTimeout(finish, 4000);
+
+    requestAnimationFrame(draw);
+  } catch (e) {
+    var c = document.getElementById('wave-overlay');
+    if (c) c.remove();
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  /* Service selector: WAI-ARIA tabs pattern.
+     Click to select; Left/Right/Home/End keys move between tabs. */
+  try {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.svc-tab'));
+    if (!tabs.length) return;
+
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+  } catch (e) { /* selector failure never breaks the page; panel 1 stays visible */ }
+})();
+</script>
+
+</body>
+</html>
